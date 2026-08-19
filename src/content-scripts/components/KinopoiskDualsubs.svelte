@@ -77,10 +77,15 @@
     let episodeNumber = +params.get("episode");
     let seasonNumber = +params.get("season");
 
+    // film id is a 32 chars hex hash; search for it in the url path, so it
+    // works for regional urls too (e.g. /ru-uz/film/<id>)
+    let filmId =
+      currentLocation.find((path) => /^[0-9a-f]{32}$/i.test(path)) || "";
+
     return {
       episode: isNaN(episodeNumber) ? 0 : episodeNumber,
       season: isNaN(seasonNumber) ? 0 : seasonNumber,
-      filmId: params.get("rt") || currentLocation[2] || "",
+      filmId: params.get("rt") || filmId || "",
     };
   };
 
